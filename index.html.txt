@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu de Fléchettes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Jeu de Fléchettes</h1>
+
+  <!-- Configuration des joueurs -->
+  <div id="config">
+    <label>Nombre de joueurs:
+      <input type="number" id="nbJoueurs" min="1" max="4" value="1">
+    </label>
+    <button onclick="creerJoueurs()">Valider</button>
+    <div id="nomsJoueurs"></div>
+  </div>
+
+  <!-- Tableau des scores -->
+  <div id="jeu" style="display:none;">
+    <h2 id="joueurActuel"></h2>
+    <button onclick="lancerPoints()">Lancer</button>
+    <table>
+      <thead>
+        <tr>
+          <th>Joueur</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody id="tableauScores"></tbody>
+    </table>
+    <p id="message"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

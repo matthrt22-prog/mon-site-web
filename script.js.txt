@@ -1,0 +1,76 @@
+let nbJoueurs = 1;
+let joueurs = [];
+let scores = [];
+let joueurActuel = 0;
+let lancers = 0;
+const LANCERS_PAR_JOUEUR = 3;
+const SCORE_DEPART = 501;
+const pointsPossibles = [0, 20, 40, 60];
+
+function creerJoueurs() {
+  nbJoueurs = parseInt(document.getElementById("nbJoueurs").value);
+  joueurs = [];
+  scores = [];
+  joueurActuel = 0;
+  lancers = 0;
+
+  const nomsDiv = document.getElementById("nomsJoueurs");
+  nomsDiv.innerHTML = "";
+  for(let i=0; i<nbJoueurs; i++) {
+    const input = document.createElement("input");
+    input.placeholder = `Nom joueur ${i+1}`;
+    input.id = `nomJoueur${i}`;
+    nomsDiv.appendChild(input);
+    joueurs.push("");
+    scores.push(SCORE_DEPART);
+  }
+
+  const validerBtn = document.createElement("button");
+  validerBtn.textContent = "Démarrer le jeu";
+  validerBtn.onclick = demarrerJeu;
+  nomsDiv.appendChild(validerBtn);
+}
+
+function demarrerJeu() {
+  for(let i=0; i<nbJoueurs; i++) {
+    joueurs[i] = document.getElementById(`nomJoueur${i}`).value || `Joueur ${i+1}`;
+    scores[i] = SCORE_DEPART;
+  }
+  document.getElementById("config").style.display = "none";
+  document.getElementById("jeu").style.display = "block";
+  updateInterface();
+}
+
+function lancerPoints() {
+  const points = pointsPossibles[Math.floor(Math.random() * pointsPossibles.length)];
+  scores[joueurActuel] -= points;
+  if(scores[joueurActuel] < 1) scores[joueurActuel] = 1;
+  lancers++;
+
+  if(lancers >= LANCERS_PAR_JOUEUR || scores[joueurActuel] <= 1) {
+    if(scores[joueurActuel] <= 1) {
+      document.getElementById("message").textContent = `${joueurs[joueurActuel]} a gagné !`;
+      return;
+    }
+    // Joueur suivant
+    joueurActuel = (joueurActuel + 1) % nbJoueurs;
+    lancers = 0;
+  }
+  updateInterface();
+}
+
+function updateInterface() {
+  document.getElementById("joueurActuel").textContent = `Joueur actuel: ${joueurs[joueurActuel]}`;
+  const tbody = document.getElementById("tableauScores");
+  tbody.innerHTML = "";
+  for(let i=0; i<nbJoueurs; i++) {
+    const tr = document.createElement("tr");
+    const tdNom = document.createElement("td");
+    tdNom.textContent = joueurs[i];
+    const tdScore = document.createElement("td");
+    tdScore.textContent = scores[i];
+    tr.appendChild(tdNom);
+    tr.appendChild(tdScore);
+    tbody.appendChild(tr);
+  }
+}
